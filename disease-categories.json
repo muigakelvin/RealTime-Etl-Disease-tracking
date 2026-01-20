@@ -1,0 +1,235 @@
+{
+  "categories": [
+    {
+      "id": "viral",
+      "name": "Viral Infections",
+      "description": "Diseases caused by viruses, including influenza, coronaviruses, and hemorrhagic fevers",
+      "icon": "🦠",
+      "color": "#c48a8a",
+      "severity_range": "1-3",
+      "common_diseases": [
+        "COVID-19",
+        "Influenza",
+        "Dengue",
+        "Zika",
+        "Ebola",
+        "Marburg",
+        "Mpox",
+        "Chikungunya"
+      ],
+      "transmission_modes": [
+        "Airborne",
+        "Vector-borne",
+        "Human-to-human",
+        "Animal-to-human"
+      ],
+      "who_statistics": {
+        "global_burden": "High",
+        "outbreak_frequency": "Common",
+        "prevention_available": "Variable"
+      }
+    },
+    {
+      "id": "bacterial",
+      "name": "Bacterial Diseases",
+      "description": "Infections caused by bacteria, including cholera, tuberculosis, and foodborne illnesses",
+      "icon": "🧫",
+      "color": "#b87333",
+      "severity_range": "1-3",
+      "common_diseases": [
+        "Cholera",
+        "Tuberculosis",
+        "Salmonella",
+        "E.coli",
+        "Pneumonia",
+        "Typhoid",
+        "Diphtheria",
+        "Whooping Cough"
+      ],
+      "transmission_modes": [
+        "Waterborne",
+        "Foodborne",
+        "Airborne",
+        "Direct contact"
+      ],
+      "who_statistics": {
+        "global_burden": "High",
+        "outbreak_frequency": "Common",
+        "prevention_available": "Good"
+      }
+    },
+    {
+      "id": "parasitic",
+      "name": "Parasitic Infections",
+      "description": "Diseases caused by parasites, including malaria and other protozoan infections",
+      "icon": "🐛",
+      "color": "#9caf88",
+      "severity_range": "1-2",
+      "common_diseases": [
+        "Malaria",
+        "Cryptosporidiosis",
+        "Toxoplasmosis",
+        "Giardiasis",
+        "Amoebiasis",
+        "Leishmaniasis",
+        "Trypanosomiasis",
+        "Schistosomiasis"
+      ],
+      "transmission_modes": [
+        "Vector-borne",
+        "Waterborne",
+        "Foodborne",
+        "Soil contact"
+      ],
+      "who_statistics": {
+        "global_burden": "Moderate",
+        "outbreak_frequency": "Seasonal",
+        "prevention_available": "Good"
+      }
+    },
+    {
+      "id": "fungal",
+      "name": "Fungal Infections",
+      "description": "Diseases caused by fungi, including skin infections and respiratory mycoses",
+      "icon": "🍄",
+      "color": "#d4a574",
+      "severity_range": "1-2",
+      "common_diseases": [
+        "Candidiasis",
+        "Aspergillosis",
+        "Cryptococcosis",
+        "Histoplasmosis",
+        "Ringworm",
+        "Athlete's Foot",
+        "Sporotrichosis",
+        "Mucormycosis"
+      ],
+      "transmission_modes": [
+        "Airborne",
+        "Direct contact",
+        "Environmental",
+        "Opportunistic"
+      ],
+      "who_statistics": {
+        "global_burden": "Low-Moderate",
+        "outbreak_frequency": "Opportunistic",
+        "prevention_available": "Limited"
+      }
+    }
+  ],
+  "severity_levels": [
+    {
+      "level": 1,
+      "name": "Limited Response",
+      "description": "Event requiring limited WHO response, exceeding usual country cooperation",
+      "color": "#9caf88",
+      "response_time": "24-48 hours",
+      "resources_required": "Minimal",
+      "examples": [
+        "Localized foodborne outbreaks",
+        "Small-scale animal-to-human transmission",
+        "Seasonal disease increases"
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Moderate Response",
+      "description": "Event requiring moderate WHO response, exceeding country office capacity",
+      "color": "#d4a574",
+      "response_time": "12-24 hours",
+      "resources_required": "Moderate",
+      "examples": [
+        "Regional disease outbreaks",
+        "Cross-border transmission",
+        "Urban area infections"
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Major Response",
+      "description": "Event requiring major to maximal WHO response with organization-wide mobilization",
+      "color": "#c48a8a",
+      "response_time": "2-12 hours",
+      "resources_required": "Extensive",
+      "examples": [
+        "Pandemic potential viruses",
+        "High-mortality outbreaks",
+        "Multi-country emergencies"
+      ]
+    }
+  ],
+  "transmission_modes": [
+    {
+      "id": "airborne",
+      "name": "Airborne",
+      "description": "Transmission through respiratory droplets and aerosols",
+      "icon": "💨",
+      "precautions": [
+        "Mask wearing",
+        "Social distancing",
+        "Ventilation",
+        "Air filtration"
+      ]
+    },
+    {
+      "id": "waterborne",
+      "name": "Waterborne",
+      "description": "Transmission through contaminated water sources",
+      "icon": "💧",
+      "precautions": [
+        "Water treatment",
+        "Sanitation",
+        "Boiling water",
+        "Water testing"
+      ]
+    },
+    {
+      "id": "foodborne",
+      "name": "Foodborne",
+      "description": "Transmission through contaminated food products",
+      "icon": "🍽️",
+      "precautions": [
+        "Food safety",
+        "Proper cooking",
+        "Hygiene practices",
+        "Food inspection"
+      ]
+    },
+    {
+      "id": "vector-borne",
+      "name": "Vector-borne",
+      "description": "Transmission through insects and arthropods",
+      "icon": "🦟",
+      "precautions": [
+        "Insect control",
+        "Bed nets",
+        "Repellents",
+        "Environmental management"
+      ]
+    },
+    {
+      "id": "human-to-human",
+      "name": "Human-to-human",
+      "description": "Direct transmission between humans",
+      "icon": "👥",
+      "precautions": [
+        "Isolation",
+        "Contact tracing",
+        "Hygiene measures",
+        "Quarantine"
+      ]
+    },
+    {
+      "id": "animal-to-human",
+      "name": "Animal-to-human",
+      "description": "Transmission from animals to humans",
+      "icon": "🐄",
+      "precautions": [
+        "Animal surveillance",
+        "Protective equipment",
+        "Veterinary care",
+        "Animal vaccination"
+      ]
+    }
+  ]
+}

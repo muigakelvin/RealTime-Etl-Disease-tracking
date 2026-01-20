@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Global Disease Outbreak Monitor</title>
+    <meta name="description" content="Information about the Global Disease Outbreak Monitor system, methodology, and data sources">
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical-teal': '#1e4d4b',
+                        'warm-copper': '#b87333',
+                        'soft-sage': '#9caf88',
+                        'muted-amber': '#d4a574',
+                        'dusty-rose': '#c48a8a',
+                        'charcoal': '#2d3748'
+                    },
+                    fontFamily: {
+                        'display': ['Tiempos', 'serif'],
+                        'body': ['Suisse Int\'l', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f4f8 100%);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(30, 77, 75, 0.05) 0%, rgba(156, 175, 136, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('./hero-surveillance.png') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .content-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 16px;
+        }
+        
+        .content-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 24px 0 12px 0;
+        }
+        
+        .content-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 16px;
+        }
+        
+        .content-section ul {
+            margin-bottom: 16px;
+            padding-left: 20px;
+        }
+        
+        .content-section li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        
+        .feature-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #1e4d4b;
+        }
+        
+        .feature-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0;
+        }
+        
+        .methodology-step {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #b87333;
+        }
+        
+        .methodology-step h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .methodology-step p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0;
+        }
+        
+        .data-source {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .data-source-icon {
+            font-size: 24px;
+            margin-right: 16px;
+        }
+        
+        .data-source-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0 0 4px 0;
+        }
+        
+        .data-source-content p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #1e4d4b;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #1e4d4b;
+            border-radius: 1px;
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 24px 0;
+            margin-top: 48px;
+        }
+        
+        .footer-content {
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #1e4d4b 0%, #2d5a57 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .contact-info p {
+            font-size: 16px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+        
+        .contact-info a {
+            color: #9caf88;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-info a:hover {
+            color: #b87333;
+        }
+        
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-section h2 {
+                font-size: 24px;
+            }
+            
+            .content-section h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-medical-teal">🌍 Disease Monitor</h1>
+                    </div>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link text-charcoal font-medium">Dashboard</a>
+                    <a href="analytics.html" class="nav-link text-charcoal font-medium">Analytics</a>
+                    <a href="about.html" class="nav-link active text-charcoal font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="hero-content text-center">
+                <h1 class="text-5xl font-bold text-charcoal mb-6">
+                    About Global Disease Outbreak Monitor
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Advanced health surveillance system providing real-time monitoring, analysis, and response coordination for global disease outbreaks
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- System Overview -->
+        <div class="content-section">
+            <h2>System Overview</h2>
+            <p>
+                The Global Disease Outbreak Monitor is a comprehensive health surveillance platform designed to provide real-time monitoring, analysis, and response coordination for infectious disease outbreaks worldwide. Our system integrates data from multiple authoritative sources to deliver actionable intelligence for public health professionals, researchers, and policymakers.
+            </p>
+            <p>
+                Built on advanced data analytics and visualization technologies, the platform offers interactive mapping, trend analysis, and automated alerting capabilities. The system follows World Health Organization (WHO) standards for disease classification and emergency response grading, ensuring consistency with international health regulations and protocols.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🌍 Global Coverage</h4>
+                    <p>Comprehensive monitoring of outbreaks across all countries and territories, with real-time data updates and regional analysis capabilities.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Advanced Analytics</h4>
+                    <p>Sophisticated data visualization and statistical analysis tools for identifying patterns, trends, and emerging threats.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚡ Real-time Updates</h4>
+                    <p>Live data feeds with automated alerting systems for immediate notification of critical outbreak events.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔍 Interactive Mapping</h4>
+                    <p>Dynamic geographic visualization with detailed outbreak markers, filtering capabilities, and drill-down analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📈 Trend Analysis</h4>
+                    <p>Historical data analysis and predictive modeling to identify outbreak patterns and forecast potential spread.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📱 Mobile Responsive</h4>
+                    <p>Fully responsive design optimized for desktop, tablet, and mobile devices with touch-friendly interfaces.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Methodology -->
+        <div class="content-section">
+            <h2>Methodology & Classification</h2>
+            <p>
+                Our surveillance system employs rigorous methodology based on international health standards and best practices. We follow WHO guidelines for disease outbreak classification, emergency response grading, and data quality assurance.
+            </p>
+            
+            <h3>Emergency Response Framework</h3>
+            <p>
+                The WHO Emergency Response Framework (ERF) provides the foundation for our severity classification system. This three-tier system ensures appropriate resource allocation and response coordination:
+            </p>
+            
+            <div class="methodology-step">
+                <h4>Grade 1 - Limited Response</h4>
+                <p>Events requiring limited WHO response that exceed usual country-level cooperation. Minimal organizational support needed, typically managed within 24-48 hours.</p>
+            </div>
+            
+            <div class="methodology-step">
+                <h4>Grade 2 - Moderate Response</h4>
+                <p>Events requiring moderate WHO response that exceed country office capacity. Moderate support needed with regional coordination and 12-24 hour response time.</p>
+            </div>
+            
+            <div class="methodology-step">
+                <h4>Grade 3 - Major Response</h4>
+                <p>Events requiring major to maximal WHO response with organization-wide mobilization. Extensive resources needed with immediate 2-12 hour response time.</p>
+            </div>
+            
+            <h3>Disease Classification</h3>
+            <p>
+                Outbreaks are categorized based on pathogen type, transmission mode, and clinical characteristics. This classification helps in understanding disease patterns and implementing appropriate prevention and control measures.
+            </p>
+            
+            <ul>
+                <li><strong>Viral Infections:</strong> Diseases caused by viruses including influenza, coronaviruses, hemorrhagic fevers, and other viral pathogens</li>
+                <li><strong>Bacterial Diseases:</strong> Infections caused by bacteria including cholera, tuberculosis, foodborne illnesses, and other bacterial pathogens</li>
+                <li><strong>Parasitic Infections:</strong> Diseases caused by parasites including malaria, protozoan infections, and other parasitic pathogens</li>
+                <li><strong>Fungal Infections:</strong> Diseases caused by fungi including skin infections, respiratory mycoses, and opportunistic fungal pathogens</li>
+            </ul>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="content-section">
+            <h2>Data Sources & Quality</h2>
+            <p>
+                Our platform integrates data from multiple authoritative sources to ensure comprehensive coverage and accuracy. All data sources undergo rigorous validation and quality assurance processes before integration into our system.
+            </p>
+            
+            <div class="data-source">
+                <div class="data-source-icon">🏥</div>
+                <div class="data-source-content">
+                    <h4>World Health Organization (WHO)</h4>
+                    <p>Global health emergency declarations, disease outbreak news, and International Health Regulations (IHR) notifications</p>
+                </div>
+            </div>
+            
+            <div class="data-source">
+                <div class="data-source-icon">🦠</div>
+                <div class="data-source-content">
+                    <h4>Centers for Disease Control and Prevention (CDC)</h4>
+                    <p>Epidemiological data, laboratory surveillance, and global health protection reports</p>
+                </div>
+            </div>
+            
+            <div class="data-source">
+                <div class="data-source-icon">🌍</div>
+                <div class="data-source-content">
+                    <h4>National Health Agencies</h4>
+                    <p>Country-specific outbreak reports, surveillance data, and public health communications</p>
+                </div>
+            </div>
+            
+            <div class="data-source">
+                <div class="data-source-icon">📊</div>
+                <div class="data-source-content">
+                    <h4>Academic & Research Institutions</h4>
+                    <p>Peer-reviewed research, epidemiological studies, and specialized surveillance networks</p>
+                </div>
+            </div>
+            
+            <div class="data-source">
+                <div class="data-source-icon">📰</div>
+                <div class="data-source-content">
+                    <h4>News & Media Sources</h4>
+                    <p>Verified news reports, official announcements, and media monitoring for outbreak detection</p>
+                </div>
+            </div>
+            
+            <h3>Data Quality Assurance</h3>
+            <p>
+                We implement multiple layers of data validation to ensure accuracy and reliability:
+            </p>
+            <ul>
+                <li>Cross-validation between multiple data sources</li>
+                <li>Automated anomaly detection and flagging</li>
+                <li>Manual review of high-priority alerts</li>
+                <li>Regular data source audits and updates</li>
+                <li>Real-time data quality monitoring</li>
+            </ul>
+        </div>
+
+        <!-- Technology -->
+        <div class="content-section">
+            <h2>Technology & Architecture</h2>
+            <p>
+                The platform is built using modern web technologies and cloud infrastructure to ensure scalability, reliability, and performance. Our architecture supports real-time data processing, advanced analytics, and global accessibility.
+            </p>
+            
+            <h3>Frontend Technologies</h3>
+            <ul>
+                <li><strong>HTML5 & CSS3:</strong> Modern web standards for responsive design and cross-browser compatibility</li>
+                <li><strong>JavaScript (ES6+):</strong> Advanced client-side functionality and interactive features</li>
+                <li><strong>Tailwind CSS:</strong> Utility-first CSS framework for consistent styling and rapid development</li>
+                <li><strong>ECharts.js:</strong> Professional data visualization library for interactive charts and graphs</li>
+                <li><strong>Anime.js:</strong> Smooth animations and transitions for enhanced user experience</li>
+                <li><strong>Google Maps API:</strong> Interactive mapping with custom overlays and markers</li>
+            </ul>
+            
+            <h3>Data Processing</h3>
+            <ul>
+                <li><strong>Real-time Data Ingestion:</strong> Stream processing for immediate outbreak detection and alerting</li>
+                <li><strong>ETL Pipeline:</strong> Extract, Transform, Load processes for data standardization and validation</li>
+                <li><strong>Statistical Analysis:</strong> Advanced analytics for trend identification and pattern recognition</li>
+                <li><strong>Machine Learning:</strong> Predictive modeling for outbreak forecasting and risk assessment</li>
+            </ul>
+            
+            <h3>Infrastructure</h3>
+            <ul>
+                <li><strong>Cloud Hosting:</strong> Scalable cloud infrastructure for global accessibility and performance</li>
+                <li><strong>CDN Integration:</strong> Content delivery network for fast loading times worldwide</li>
+                <li><strong>Database Systems:</strong> High-performance databases for structured and unstructured data</li>
+                <li><strong>Security:</strong> Comprehensive security measures including encryption and access controls</li>
+            </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+            <h3>Contact & Support</h3>
+            <p>For technical support, data inquiries, or collaboration opportunities:</p>
+            <p><strong>Email:</strong> <a href="mailto:support@disease-monitor.org">support@disease-monitor.org</a></p>
+            <p><strong>Data Requests:</strong> <a href="mailto:data@disease-monitor.org">data@disease-monitor.org</a></p>
+            <p><strong>Emergency Contact:</strong> <a href="mailto:emergency@disease-monitor.org">emergency@disease-monitor.org</a></p>
+            <p class="mt-4 text-sm opacity-75">
+                This system is designed for public health surveillance and research purposes. 
+                For medical emergencies, please contact local health authorities.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="footer-content">
+                <p>&copy; 2025 Global Disease Outbreak Monitor. Real-time health surveillance for global security.</p>
+                <p class="mt-2 text-sm text-gray-400">Data sources: WHO, CDC, National Health Agencies</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof anime !== 'undefined') {
+                // Stagger animation for feature cards
+                anime({
+                    targets: '.feature-card',
+                    translateY: [20, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(100),
+                    duration: 800,
+                    easing: 'easeOutQuart'
+                });
+
+                // Stagger animation for methodology steps
+                anime({
+                    targets: '.methodology-step',
+                    translateX: [-20, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(150),
+                    duration: 600,
+                    easing: 'easeOutQuart'
+                });
+
+                // Stagger animation for data sources
+                anime({
+                    targets: '.data-source',
+                    scale: [0.9, 1],
+                    opacity: [0, 1],
+                    delay: anime.stagger(100),
+                    duration: 500,
+                    easing: 'easeOutQuart'
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+{
+  "outbreaks": [
+    {
+      "id": "WHO-2025-001",
+      "name": "Avian Influenza A(H5N5) Outbreak",
+      "category": "viral",
+      "severity": 3,
+      "location": {
+        "country": "United States",
+        "region": "North America",
+        "coordinates": [39.8283, -98.5795],
+        "city": "Multiple States"
+      },
+      "date": "2025-11-15",
+      "cases": 71,
+      "deaths": 0,
+      "status": "active",
+      "description": "First globally reported human case caused by influenza A(H5N5) virus",
+      "transmission": "animal-to-human",
+      "who_response": "Grade 3 Emergency",
+      "last_updated": "2025-12-05T10:30:00Z"
+    },
+    {
+      "id": "WHO-2025-002",
+      "name": "Cholera Epidemic",
+      "category": "bacterial",
+      "severity": 3,
+      "location": {
+        "country": "Haiti",
+        "region": "Caribbean",
+        "coordinates": [18.9712, -72.2852],
+        "city": "Port-au-Prince"
+      },
+      "date": "2025-10-01",
+      "cases": 2847,
+      "deaths": 92,
+      "status": "active",
+      "description": "Widespread cholera outbreak affecting multiple departments",
+      "transmission": "waterborne",
+      "who_response": "Grade 3 Emergency",
+      "last_updated": "2025-12-05T14:15:00Z"
+    },
+    {
+      "id": "WHO-2025-003",
+      "name": "Marburg Virus Disease",
+      "category": "viral",
+      "severity": 3,
+      "location": {
+        "country": "Tanzania",
+        "region": "East Africa",
+        "coordinates": [-6.3690, 34.8888],
+        "city": "Kagera Region"
+      },
+      "date": "2025-03-15",
+      "cases": 8,
+      "deaths": 3,
+      "status": "contained",
+      "description": "Contained outbreak with strong community health worker response",
+      "transmission": "human-to-human",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-01T09:45:00Z"
+    },
+    {
+      "id": "WHO-2025-004",
+      "name": "Mpox Outbreak",
+      "category": "viral",
+      "severity": 2,
+      "location": {
+        "country": "Democratic Republic of Congo",
+        "region": "Central Africa",
+        "coordinates": [-4.0383, 21.7587],
+        "city": "Kinshasa"
+      },
+      "date": "2025-01-15",
+      "cases": 1247,
+      "deaths": 18,
+      "status": "active",
+      "description": "Ongoing mpox transmission in urban and rural areas",
+      "transmission": "human-to-human",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-05T16:20:00Z"
+    },
+    {
+      "id": "WHO-2025-005",
+      "name": "Dengue Fever Surge",
+      "category": "viral",
+      "severity": 2,
+      "location": {
+        "country": "Brazil",
+        "region": "South America",
+        "coordinates": [-14.2350, -51.9253],
+        "city": "São Paulo"
+      },
+      "date": "2025-09-01",
+      "cases": 8456,
+      "deaths": 234,
+      "status": "active",
+      "description": "Seasonal dengue outbreak with high transmission rates",
+      "transmission": "vector-borne",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-05T11:30:00Z"
+    },
+    {
+      "id": "WHO-2025-006",
+      "name": "Malaria Resurgence",
+      "category": "parasitic",
+      "severity": 2,
+      "location": {
+        "country": "Nigeria",
+        "region": "West Africa",
+        "coordinates": [9.0820, 8.6753],
+        "city": "Abuja"
+      },
+      "date": "2025-08-15",
+      "cases": 15672,
+      "deaths": 892,
+      "status": "active",
+      "description": "Increased malaria cases following rainy season",
+      "transmission": "vector-borne",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-05T13:45:00Z"
+    },
+    {
+      "id": "WHO-2025-007",
+      "name": "Salmonella Outbreak",
+      "category": "bacterial",
+      "severity": 1,
+      "location": {
+        "country": "Germany",
+        "region": "Europe",
+        "coordinates": [51.1657, 10.4515],
+        "city": "Berlin"
+      },
+      "date": "2025-11-20",
+      "cases": 147,
+      "deaths": 0,
+      "status": "contained",
+      "description": "Foodborne outbreak linked to contaminated produce",
+      "transmission": "foodborne",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-03T08:15:00Z"
+    },
+    {
+      "id": "WHO-2025-008",
+      "name": "Zika Virus Detection",
+      "category": "viral",
+      "severity": 1,
+      "location": {
+        "country": "Thailand",
+        "region": "Southeast Asia",
+        "coordinates": [15.8700, 100.9925],
+        "city": "Bangkok"
+      },
+      "date": "2025-11-10",
+      "cases": 23,
+      "deaths": 0,
+      "status": "monitoring",
+      "description": "Localized Zika virus cases in urban areas",
+      "transmission": "vector-borne",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-04T14:30:00Z"
+    },
+    {
+      "id": "WHO-2025-009",
+      "name": "Ebola Virus Response",
+      "category": "viral",
+      "severity": 3,
+      "location": {
+        "country": "Sierra Leone",
+        "region": "West Africa",
+        "coordinates": [8.4606, -11.7799],
+        "city": "Freetown"
+      },
+      "date": "2025-07-01",
+      "cases": 0,
+      "deaths": 0,
+      "status": "preparedness",
+      "description": "Enhanced surveillance and preparedness measures",
+      "transmission": "human-to-human",
+      "who_response": "Grade 3 Emergency",
+      "last_updated": "2025-12-05T12:00:00Z"
+    },
+    {
+      "id": "WHO-2025-010",
+      "name": "Tuberculosis Increase",
+      "category": "bacterial",
+      "severity": 2,
+      "location": {
+        "country": "India",
+        "region": "South Asia",
+        "coordinates": [20.5937, 78.9629],
+        "city": "Mumbai"
+      },
+      "date": "2025-06-01",
+      "cases": 2847,
+      "deaths": 156,
+      "status": "active",
+      "description": "Rising TB cases in densely populated urban areas",
+      "transmission": "airborne",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-05T15:20:00Z"
+    },
+    {
+      "id": "WHO-2025-011",
+      "name": "Rift Valley Fever",
+      "category": "viral",
+      "severity": 1,
+      "location": {
+        "country": "Kenya",
+        "region": "East Africa",
+        "coordinates": [-0.0236, 37.9062],
+        "city": "Nairobi"
+      },
+      "date": "2025-10-15",
+      "cases": 89,
+      "deaths": 12,
+      "status": "contained",
+      "description": "Animal-human transmission in pastoral communities",
+      "transmission": "animal-to-human",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-02T10:45:00Z"
+    },
+    {
+      "id": "WHO-2025-012",
+      "name": "Chikungunya Outbreak",
+      "category": "viral",
+      "severity": 1,
+      "location": {
+        "country": "Paraguay",
+        "region": "South America",
+        "coordinates": [-23.4425, -58.4438],
+        "city": "Asunción"
+      },
+      "date": "2025-09-20",
+      "cases": 456,
+      "deaths": 2,
+      "status": "active",
+      "description": "Mosquito-borne virus transmission in urban areas",
+      "transmission": "vector-borne",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-04T16:10:00Z"
+    },
+    {
+      "id": "WHO-2025-013",
+      "name": "Lassa Fever",
+      "category": "viral",
+      "severity": 2,
+      "location": {
+        "country": "Nigeria",
+        "region": "West Africa",
+        "coordinates": [9.0820, 8.6753],
+        "city": "Ebonyi State"
+      },
+      "date": "2025-08-01",
+      "cases": 234,
+      "deaths": 45,
+      "status": "active",
+      "description": "Rodent-borne virus in rural communities",
+      "transmission": "animal-to-human",
+      "who_response": "Grade 2 Emergency",
+      "last_updated": "2025-12-05T09:00:00Z"
+    },
+    {
+      "id": "WHO-2025-014",
+      "name": "Yellow Fever Cases",
+      "category": "viral",
+      "severity": 1,
+      "location": {
+        "country": "Colombia",
+        "region": "South America",
+        "coordinates": [4.5709, -74.2973],
+        "city": "Bogotá"
+      },
+      "date": "2025-10-10",
+      "cases": 67,
+      "deaths": 8,
+      "status": "contained",
+      "description": "Sylvatic transmission in forested regions",
+      "transmission": "vector-borne",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-03T14:55:00Z"
+    },
+    {
+      "id": "WHO-2025-015",
+      "name": "Cryptosporidiosis",
+      "category": "parasitic",
+      "severity": 1,
+      "location": {
+        "country": "United Kingdom",
+        "region": "Europe",
+        "coordinates": [55.3781, -3.4360],
+        "city": "London"
+      },
+      "date": "2025-11-05",
+      "cases": 134,
+      "deaths": 0,
+      "status": "contained",
+      "description": "Waterborne parasite outbreak in recreational facilities",
+      "transmission": "waterborne",
+      "who_response": "Grade 1 Emergency",
+      "last_updated": "2025-12-01T11:20:00Z"
+    }
+  ],
+  "summary": {
+    "total_outbreaks": 15,
+    "active_cases": 12473,
+    "total_deaths": 1460,
+    "countries_affected": 15,
+    "grade_3_emergencies": 4,
+    "grade_2_emergencies": 5,
+    "grade_1_emergencies": 6,
+    "last_updated": "2025-12-05T16:30:00Z"
+  }
+}

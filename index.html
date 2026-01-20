@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Disease Outbreak Monitor | Real-time Health Surveillance</title>
+    <meta name="description" content="Real-time monitoring and analysis of global disease outbreaks with interactive mapping and comprehensive analytics">
+    
+    <!-- External Libraries -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDUMMY_KEY&libraries=marker,places"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'medical-teal': '#1e4d4b',
+                        'warm-copper': '#b87333',
+                        'soft-sage': '#9caf88',
+                        'muted-amber': '#d4a574',
+                        'dusty-rose': '#c48a8a',
+                        'charcoal': '#2d3748'
+                    },
+                    fontFamily: {
+                        'display': ['Tiempos', 'serif'],
+                        'body': ['Suisse Int\'l', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f4f8 100%);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(30, 77, 75, 0.05) 0%, rgba(156, 175, 136, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('./hero-surveillance.png') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        #map {
+            height: 60vh;
+            min-height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .outbreak-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .outbreak-marker:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .outbreak-marker.severity-1 {
+            border: 3px solid #9caf88;
+        }
+        
+        .outbreak-marker.severity-2 {
+            border: 3px solid #d4a574;
+        }
+        
+        .outbreak-marker.severity-3 {
+            border: 3px solid #c48a8a;
+            animation: pulse-critical 2s infinite;
+        }
+        
+        .marker-icon {
+            font-size: 18px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+        
+        .marker-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse-critical {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .outbreak-info-window {
+            font-family: inherit;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .info-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .info-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0;
+        }
+        
+        .severity-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .severity-badge.severity-1 {
+            background-color: #9caf88;
+            color: white;
+        }
+        
+        .severity-badge.severity-2 {
+            background-color: #d4a574;
+            color: white;
+        }
+        
+        .severity-badge.severity-3 {
+            background-color: #c48a8a;
+            color: white;
+        }
+        
+        .info-content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .info-row {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .info-row strong {
+            color: #4a5568;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            color: #c48a8a;
+            font-weight: 600;
+        }
+        
+        .status-contained {
+            color: #9caf88;
+            font-weight: 600;
+        }
+        
+        .status-monitoring {
+            color: #d4a574;
+            font-weight: 600;
+        }
+        
+        .info-description {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-style: italic;
+            color: #718096;
+        }
+        
+        .map-control {
+            margin: 8px;
+        }
+        
+        .control-button {
+            background: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .control-button.active {
+            background: #1e4d4b;
+            color: white;
+        }
+        
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c48a8a;
+            animation: pulse-dot 2s infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .value-updated {
+            animation: value-update 1s ease;
+        }
+        
+        @keyframes value-update {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+                color: #1e4d4b;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .alert-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .alert-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .alert-severity {
+            width: 4px;
+            height: 40px;
+            border-radius: 2px;
+            margin-right: 16px;
+        }
+        
+        .alert-severity.severity-1 {
+            background-color: #9caf88;
+        }
+        
+        .alert-severity.severity-2 {
+            background-color: #d4a574;
+        }
+        
+        .alert-severity.severity-3 {
+            background-color: #c48a8a;
+        }
+        
+        .alert-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin: 0 0 4px 0;
+        }
+        
+        .alert-content p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0 0 4px 0;
+        }
+        
+        .alert-content small {
+            font-size: 12px;
+            color: #a0aec0;
+        }
+        
+        .filter-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+        
+        .filter-section {
+            margin-bottom: 24px;
+        }
+        
+        .filter-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #1e4d4b;
+        }
+        
+        .filter-option label {
+            font-size: 14px;
+            color: #4a5568;
+            cursor: pointer;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 48px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #1e4d4b;
+            box-shadow: 0 0 0 3px rgba(30, 77, 75, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 20px;
+        }
+        
+        .update-notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .update-notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .notification-icon {
+            font-size: 20px;
+        }
+        
+        .notification-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #1e4d4b;
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #1e4d4b;
+            border-radius: 1px;
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 24px 0;
+            margin-top: 48px;
+        }
+        
+        .footer-content {
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .category-description {
+            font-size: 14px;
+            color: #718096;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 24px 0;
+            }
+            
+            #map {
+                height: 50vh;
+                min-height: 300px;
+            }
+            
+            .stat-value {
+                font-size: 28px;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-medical-teal">🌍 Disease Monitor</h1>
+                    </div>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="index.html" class="nav-link active text-charcoal font-medium">Dashboard</a>
+                    <a href="analytics.html" class="nav-link text-charcoal font-medium">Analytics</a>
+                    <a href="about.html" class="nav-link text-charcoal font-medium">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="hero-content text-center">
+                <h1 class="text-5xl font-bold text-charcoal mb-6">
+                    Global Disease Outbreak Monitor
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Real-time surveillance and analysis of infectious disease outbreaks worldwide. 
+                    Track, analyze, and respond to global health threats with comprehensive data insights.
+                </p>
+                
+                <!-- Quick Statistics -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-outbreaks">15</div>
+                        <div class="stat-label">Active Outbreaks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="active-cases">12,473</div>
+                        <div class="stat-label">Total Cases</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-deaths">1,460</div>
+                        <div class="stat-label">Total Deaths</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="countries-affected">15</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Search and Filters -->
+        <div class="filter-panel">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="outbreakSearch" class="search-input" placeholder="Search outbreaks, countries, or diseases...">
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Category Filters -->
+                <div class="filter-section">
+                    <h3>Disease Categories</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="viral" class="category-filter" value="viral" checked>
+                            <label for="viral">🦠 Viral</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="bacterial" class="category-filter" value="bacterial" checked>
+                            <label for="bacterial">🧫 Bacterial</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="parasitic" class="category-filter" value="parasitic" checked>
+                            <label for="parasitic">🐛 Parasitic</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="fungal" class="category-filter" value="fungal" checked>
+                            <label for="fungal">🍄 Fungal</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Severity Filters -->
+                <div class="filter-section">
+                    <h3>Emergency Level</h3>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="grade1" class="severity-filter" value="1" checked>
+                            <label for="grade1">Grade 1</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="grade2" class="severity-filter" value="2" checked>
+                            <label for="grade2">Grade 2</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="grade3" class="severity-filter" value="3" checked>
+                            <label for="grade3">Grade 3</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Emergency Level Summary -->
+                <div class="filter-section">
+                    <h3>Emergency Summary</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Grade 3:</span>
+                            <span class="font-semibold text-dusty-rose" id="grade-3-count">4</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Grade 2:</span>
+                            <span class="font-semibold text-muted-amber" id="grade-2-count">5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">Grade 1:</span>
+                            <span class="font-semibold text-soft-sage" id="grade-1-count">6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Map -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-charcoal">Global Outbreak Map</h2>
+                <div class="text-sm text-gray-600">
+                    Last updated: <span id="last-updated">Dec 5, 2025 16:30 UTC</span>
+                </div>
+            </div>
+            <div id="map"></div>
+        </div>
+
+        <!-- Disease Categories -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-charcoal mb-6">Disease Categories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="category-card">
+                    <span class="category-icon">🦠</span>
+                    <h3 class="category-name">Viral Infections</h3>
+                    <p class="category-description">Diseases caused by viruses including influenza, coronaviruses, and hemorrhagic fevers</p>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🧫</span>
+                    <h3 class="category-name">Bacterial Diseases</h3>
+                    <p class="category-description">Infections caused by bacteria including cholera, tuberculosis, and foodborne illnesses</p>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🐛</span>
+                    <h3 class="category-name">Parasitic Infections</h3>
+                    <p class="category-description">Diseases caused by parasites including malaria and other protozoan infections</p>
+                </div>
+                <div class="category-card">
+                    <span class="category-icon">🍄</span>
+                    <h3 class="category-name">Fungal Infections</h3>
+                    <p class="category-description">Diseases caused by fungi including skin infections and respiratory mycoses</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <h2 class="text-2xl font-bold text-charcoal mb-6">Recent High-Priority Alerts</h2>
+                <div id="recent-alerts">
+                    <div class="alert-item">
+                        <div class="alert-severity severity-3"></div>
+                        <div class="alert-content">
+                            <h4>Avian Influenza A(H5N5)</h4>
+                            <p>United States • 71 cases</p>
+                            <small>Dec 5, 2025</small>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-severity severity-3"></div>
+                        <div class="alert-content">
+                            <h4>Cholera Epidemic</h4>
+                            <p>Haiti • 2,847 cases</p>
+                            <small>Dec 5, 2025</small>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-severity severity-2"></div>
+                        <div class="alert-content">
+                            <h4>Dengue Fever Surge</h4>
+                            <p>Brazil • 8,456 cases</p>
+                            <small>Dec 5, 2025</small>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-severity severity-2"></div>
+                        <div class="alert-content">
+                            <h4>Malaria Resurgence</h4>
+                            <p>Nigeria • 15,672 cases</p>
+                            <small>Dec 5, 2025</small>
+                        </div>
+                    </div>
+                    <div class="alert-item">
+                        <div class="alert-severity severity-2"></div>
+                        <div class="alert-content">
+                            <h4>Mpox Outbreak</h4>
+                            <p>DR Congo • 1,247 cases</p>
+                            <small>Dec 5, 2025</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <h2 class="text-2xl font-bold text-charcoal mb-6">Quick Actions</h2>
+                <div class="space-y-4">
+                    <a href="analytics.html" class="block bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-all duration-300">
+                        <h3 class="text-lg font-semibold text-charcoal mb-2">📊 View Detailed Analytics</h3>
+                        <p class="text-gray-600">Explore comprehensive data visualizations and trend analysis</p>
+                    </a>
+                    <button class="w-full bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-all duration-300 text-left">
+                        <h3 class="text-lg font-semibold text-charcoal mb-2">📥 Export Data</h3>
+                        <p class="text-gray-600">Download outbreak data in CSV or JSON format</p>
+                    </button>
+                    <button class="w-full bg-white p-6 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-all duration-300 text-left">
+                        <h3 class="text-lg font-semibold text-charcoal mb-2">🔔 Set Alerts</h3>
+                        <p class="text-gray-600">Configure notifications for specific regions or diseases</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="footer-content">
+                <p>&copy; 2025 Global Disease Outbreak Monitor. Real-time health surveillance for global security.</p>
+                <p class="mt-2 text-sm text-gray-400">Data sources: WHO, CDC, National Health Agencies</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Load Main Application -->
+    <script src="main.js"></script>
+</body>
+</html>
